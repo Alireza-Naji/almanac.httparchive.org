@@ -1,0 +1,27 @@
+{% extends "base/base_chapter.html" %}
+
+{% block title %}{{ metadata.get('title') }} | {{ year }} | Web Almanac از HTTP Archive{% endblock %}
+{% block citation_title %}Web Almanac {{ year }}: {{ metadata.get('title') }}{% endblock %}
+{% block citation_journal_title %}Web Almanac {{ year }}{% endblock %}
+
+{% block description %}{{ metadata.get('description','فصل ' + metadata.get('title') + ' از Web Almanac ' + year + '، بررسی کاربرد ' + metadata.get('title') + ' در وب.') }}{% endblock %}
+
+{% block twitter_image_alt %}تصویر فصل {{ metadata.get('title') }} از Web Almanac {{ year }}{% endblock %}
+
+{% block prev_next_title %}پیمایش بین فصل قبل و بعد{% endblock %}
+
+{% block explore_the_results %}مشاهده و بررسی نتایج{% endblock %}
+{% block discuss_this_chapter %}گفت‌وگو درباره این فصل{% endblock %}
+{% block comment %}دیدگاه{% endblock %}
+{% block comments %}دیدگاه{% endblock %}
+{% block commentsAlt %}{% endblock %}
+{% block comments_fallback %}دیدگاه‌ها{% endblock %}
+{% block queries %}مشاهده کوئری‌ها{% endblock %}
+{% block results %}مشاهده نتایج{% endblock %}
+{% block suggest_edit %}پیشنهاد ویرایش{% endblock %}
+{% block figure_sql %}مشاهده کوئری{% endblock %}
+{% block figure_data %}مشاهده داده‌ها{% endblock %}
+{% block figure_image %}مشاهده تصویر{% endblock %}
+
+{% block previous %}فصل قبل (کلید p یا , را بزنید){% endblock %}
+{% block next %}فصل بعد (کلید n یا . را بزنید){% endblock %}

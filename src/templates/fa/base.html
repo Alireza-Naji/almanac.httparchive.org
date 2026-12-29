@@ -1,0 +1,253 @@
+{% extends "base/base.html" %}
+
+{% block description %}Web Almanac گزارش سالانه وضعیت وب است که تخصص جامعه وب را با داده‌ها و روندهای HTTP Archive درمی‌آمیزد.{% endblock %}
+
+{% block twitter_image_alt %}Web Almanac {{ year }}{% endblock %}
+
+{% block skip_navigation %}رد شدن از منو{% endblock %}
+
+{% block organization %}Web Almanac از HTTP Archive{% endblock %}
+{% block web_almanac_logo %}
+  <span class="wa">Web Almanac</span>
+  <span class="line-group">
+    <span class="pre">از</span>
+    <span class="ha">HTTP Archive</span>
+  </span>
+{% endblock %}
+
+{% block intro_title %}Web Almanac{% endblock %}
+{% block intro_sub_title %}گزارش سالانه<br> <b>وضعیت وب</b> از HTTP Archive{% endblock %}
+
+{% block announcement_text -%}
+{%- if year < DEFAULT_YEAR -%}
+<p>
+  شما در حال مشاهده نسخه‌ای قدیمی از Web Almanac هستید.
+  <a href="/{{ lang }}/{{ DEFAULT_YEAR }}/{% if chapter_lang_exists(lang, DEFAULT_YEAR, slug) or page_lang_exists(lang, DEFAULT_YEAR, slug) %}{{ slug }}{% endif %}">نسخه {{ DEFAULT_YEAR }} را ببینید!</a>
+</p>
+{%- elif self.call_for_contributors_link() | trim | length > 0 -%}
+<p>
+  📣 <a hreflang="en" href="{{ self.call_for_contributors_link() }}"><b>فراخوان همکاری</b></a>:
+در ساخت Web Almanac {{ now().year }} همکاری کنید و عضوی از تیم نسخه امسال باشید!
+</p>
+{%- endif -%}
+{% endblock %}
+
+{% block mission %}
+<p>
+مأموریت ما پیوند دادن آمار خام و روندهای HTTP Archive با تخصص جامعه وب است. Web Almanac گزارشی جامع از وضعیت وب است که بر داده‌های واقعی و نظر متخصصان معتبر تکیه دارد. نسخه {{ year }} شامل {{ supported_chapters | length }} فصل است و محتوای صفحه، تجربه کاربری، انتشار و توزیع را پوشش می‌دهد.
+</p>
+{% endblock %}
+
+{% block read_last_years_almanac %}Web Almanac {{ previous_year }} را بخوانید{% endblock %}
+
+{% block http_archive_link %}صفحه اصلی HTTP Archive{% endblock %}
+
+{% block page_navigation %}پیمایش صفحه{% endblock %}
+
+{% block help_translate %}کمک به ترجمه{% endblock %}
+{% block translation_not_available %}فقط به انگلیسی{% endblock %}
+{% block in_english %} (به انگلیسی){% endblock %}
+{% block language_switcher %}انتخاب زبان{% endblock %}
+{% block year_switcher %}انتخاب سال{% endblock %}
+{% block table_of_contents_switcher %}انتخاب فهرست مطالب{% endblock %}
+
+{% block home %}صفحه اصلی{% endblock %}
+{% block table_of_contents_title %}فهرست مطالب{% endblock %}
+{% block contributors_title %}مشارکت‌کنندگان{% endblock %}
+{% block methodology_title %}روش‌شناسی{% endblock %}
+{% block search_title %}جست‌وجو{% endblock %}
+
+{% block part %}بخش{% endblock %}
+{% block chapter %}فصل{% endblock %}
+
+{% block start_exploring %}مطالعه را شروع کنید{% endblock %}
+
+{% block menu_title %}منوی صفحه{% endblock %}
+{% block open_the_menu %}باز کردن منو{% endblock %}
+{% block close_the_menu %}بستن منو{% endblock %}
+
+{% block index_nav_title %}فهرست مطالب فصل{% endblock %}
+{% block index_title %}فهرست{% endblock %}
+{% block open_the_index %}باز کردن فهرست مطالب{% endblock %}
+{% block close_the_index %}بستن فهرست مطالب{% endblock %}
+
+{% block and %} و {% endblock %}
+{% block comma %}، {% endblock %}
+{% block oxford_comma %}، {% endblock %}
+
+{% block open %}باز کردن{% endblock %}
+{% block close %}بستن{% endblock %}
+
+{% macro figure_text(metadata, chapter_config, id) %}شکل {{ figure_id(metadata, chapter_config, id) }}.{% endmacro %}
+{% macro show_description(metadata, chapter_config, id) %}نمایش توضیح شکل {{ figure_id(metadata, chapter_config, id) }}{% endmacro %}
+{% macro hide_description(metadata, chapter_config, id) %}پنهان کردن توضیح شکل {{ figure_id(metadata, chapter_config, id) }}{% endmacro %}
+
+{% block written_by_before %}نویسنده:{% endblock %}
+{% block reviewed_by_before %}بازبین:{% endblock %}
+{% block translated_by_before %}مترجم:{% endblock %}
+{% block analysis_by_before %}تحلیل‌گر:{% endblock %}
+{% block edited_by_before %}ویراستار:{% endblock %}
+{% block reviewed_and_analyzed_by_before %}بازبینی و تحلیل:{% endblock %}
+{% block analysis_and_editing_by_before %}تحلیل و ویرایش:{% endblock %}
+{% block written_by_after %}{% endblock %}
+{% block reviewed_by_after %}{% endblock %}
+{% block translated_by_after %}{% endblock %}
+{% block analysis_by_after %}{% endblock %}
+{% block edited_by_after %}{% endblock %}
+{% block reviewed_and_analyzed_by_after %}{% endblock %}
+{% block analysis_and_editing_by_after %}{% endblock %}
+
+{% block date_published %}تاریخ انتشار: {% endblock %}
+{% block date_updated %}آخرین به‌روزرسانی: {% endblock %}
+
+{% block unedited %}[ویرایش‌نشده]{% endblock %}
+
+{% block author %}نویسنده{% endblock %}
+{% block authors %}نویسندگان{% endblock %}
+
+{% block reaction %}واکنش{% endblock %}
+{% block reactions %}واکنش{% endblock %}
+{% block reactionsTitle %}واکنش‌ها{% endblock %}
+{% block reactionsAlt %}{% endblock %}
+{% block source %}مشاهده منبع{% endblock %}
+{% block share %}هم‌رسانی{% endblock %}
+
+{% block like %}پسند{% endblock %}
+{% block repost %}بازنشر{% endblock %}
+{% block reply %}پاسخ{% endblock %}
+{% block mention %}اشاره{% endblock %}
+{% block likes %}پسند{% endblock %}
+{% block reposts %}بازنشر{% endblock %}
+{% block replies %}پاسخ{% endblock %}
+{% block mentions %}اشاره{% endblock %}
+{% block likesAlt %}{% endblock %}
+{% block repostsAlt %}{% endblock %}
+{% block repliesAlt %}{% endblock %}
+{% block mentionsAlt %}{% endblock %}
+
+{% macro onTwitter(twitterHandle) %}@{{twitterHandle}} در Twitter/X{% endmacro %}
+{% macro onMastodon(mastodonHandle) %}{{mastodonHandle}} در Mastodon{% endmacro %}
+{% macro onBluesky(blueskyHandle) %}{{blueskyHandle}} در BlueSky{% endmacro %}
+{% macro onGitHub(gitHubHandle) %}{{gitHubHandle}} در GitHub{% endmacro %}
+{% macro onLinkedIn(authorName) %}{{authorName}} در LinkedIn{% endmacro %}
+{% macro website(authorName) %}وب‌سایت {{authorName}}{% endmacro %}
+
+{% block citation %}ارجاع{% endblock %}
+
+{% macro edition(year) %}نسخه {{ year }}{% endmacro %}
+
+{% block footer_title %}پیوندهای پایین صفحه{% endblock %}
+{% block copyright %}© Web Almanac. تحت مجوز <a hreflang="en" href="https://github.com/HTTPArchive/almanac.httparchive.org/blob/main/LICENSE">Apache 2.0</a> منتشر شده است.{% endblock %}
+{% block accessibility_statement %}بیانیه دسترس‌پذیری{% endblock %}
+{% block rss_feed %}خوراک RSS{% endblock %}
+
+{% block featured_chapter %}فصل برگزیده{% endblock %}
+{% block featured_chapter_last_year %}فصل برگزیده<br>از Web Almanac {{ previous_year }}{% endblock %}
+
+{# Check if read_chapter already defined in child template as macros can't be overridden #}
+{% if not read_chapter %}
+{% macro read_chapter(chapter) %}فصل <span class="featured-chapter-name">{{ chapter }}</span> را بخوانید{% endmacro %}
+{% endif %}
+{% if not read_last_years_chapter %}
+{% macro read_last_years_chapter(chapter) %}فصل <span class="featured-chapter-name">{{ chapter }}</span> از سال {{ previous_year }} را بخوانید{% endmacro %}
+{% endif %}
+
+{% block contributors_description %}
+Web Almanac حاصل تلاش جامعه وب است. {{ self.contributors() }} نفر داوطلبانه ساعت‌های بسیاری را صرف برنامه‌ریزی، پژوهش، نگارش و تولید Web Almanac {{ year }} کرده‌اند.
+{% endblock %}
+{% block contributors_link %}مشاهده مشارکت‌کنندگان{% endblock %}
+
+{% block methodology_stat_1_title %}وب‌سایت‌های بررسی‌شده{% endblock %}
+{% block methodology_stat_2_title %}داده‌های پردازش‌شده{% endblock %}
+{% block methodology_link %}آشنایی با روش‌شناسی ما{% endblock %}
+{% block methodology_description %}
+معیارهای همه {{ supported_chapters | length }} فصل Web Almanac {{ year }}، مگر آنکه خلافش ذکر شود، از مجموعه‌داده HTTP Archive گرفته شده‌اند. HTTP Archive پروژه‌ای مردمی است که از سال ۲۰۱۰ شیوه ساخت وب را رصد می‌کند. فراداده {{ self.total_websites() }} وب‌سایت هر ماه با WebPageTest و Lighthouse بررسی و برای تحلیل در یک پایگاه داده عمومی BigQuery ثبت می‌شود. معیارهای Web Almanac {{ year }} بر پایه مجموعه‌داده {{ self.dataset() }} است. برای اطلاعات بیشتر، صفحه روش‌شناسی را ببینید.
+{% endblock %}
+
+{% block introduction %}مقدمه{% endblock %}
+
+{% block foreword_title %}پیشگفتار{% endblock %}
+
+{% block coming_soon %}به‌زودی!{% endblock %}
+
+{% block appendix %}پیوست{% endblock %}
+{% block appendices %}پیوست‌ها{% endblock %}
+
+{% block ebook_title %}کتاب الکترونیک{% endblock %}
+{% block ebook_download_short %}کتاب الکترونیک PDF ({{ ebook_size_in_mb }}MB){% endblock %}
+{% block ebook_download %}دانلود کامل Web Almanac {{ year }} در قالب PDF ({{ ebook_size_in_mb }}MB){% endblock %}
+{% block ebook_download_note %}(ساخته‌شده با <a href="https://www.princexml.com/">www.princexml.com</a>){% endblock %}
+
+{%
+  set localizedPartTitles = {
+    "I. Page Content": "I. محتوای صفحه",
+    "II. User Experience": "II. تجربه کاربری",
+    "III. Content Publishing": "III. انتشار محتوا",
+    "IV. Content Distribution": "IV. توزیع محتوا"
+  }
+%}
+
+{%
+  set localizedChapterTitles = {
+    "javascript": "JavaScript",
+    "css": "CSS",
+    "cookies": "کوکی‌ها",
+    "markup": "نشانه‌گذاری",
+    "media": "رسانه",
+    "third-parties": "سرویس‌های شخص ثالث",
+    "fonts": "فونت‌ها",
+    "performance": "عملکرد",
+    "security": "امنیت",
+    "accessibility": "دسترس‌پذیری",
+    "seo": "SEO",
+    "pwa": "PWA",
+    "mobile-web": "وب موبایل",
+    "ecommerce": "تجارت الکترونیک",
+    "cms": "CMS",
+    "compression": "فشرده‌سازی",
+    "caching": "کش",
+    "cdn": "CDN",
+    "page-weight": "حجم صفحه",
+    "resource-hints": "راهنمای منابع",
+    "http": "HTTP",
+    "privacy": "حریم خصوصی",
+    "capabilities": "قابلیت‌ها",
+    "jamstack": "Jamstack",
+    "webassembly": "WebAssembly",
+    "structured-data": "داده‌های ساختاریافته",
+    "sustainability": "پایداری",
+    "interoperability": "سازگاری میان مرورگرها",
+    "generative-ai": "هوش مصنوعی مولد"
+  }
+%}
+{% if (year == "2019" or year == "2020") %}
+{% set _dummy = localizedChapterTitles.__setitem__("http", "HTTP/2") %}
+{% endif %}
+
+{% set localizedTeamNames = {
+  "analysts": "تحلیل‌گران",
+  "authors": "نویسندگان",
+  "brainstormers": "ایده‌پردازان",
+  "designers": "طراحان",
+  "developers": "توسعه‌دهندگان",
+  "editors": "ویراستاران",
+  "leads": "راهبران پروژه",
+  "committee": "کمیته برگزاری",
+  "reviewers": "بازبینان",
+  "translators": "مترجمان",
+  }
+%}
+
+{% set localizedTeamRole = {
+  "analysts": "تحلیل‌گر",
+  "authors": "نویسنده",
+  "brainstormers": "ایده‌پرداز",
+  "designers": "طراح",
+  "developers": "توسعه‌دهنده",
+  "editors": "ویراستار",
+  "leads": "راهبر پروژه",
+  "committee": "کمیته برگزاری",
+  "reviewers": "بازبین",
+  "translators": "مترجم",
+  }
+%}

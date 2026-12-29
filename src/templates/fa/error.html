@@ -1,0 +1,24 @@
+{% extends "base/error.html" %}
+
+{% block unknown_error %}خطای ناشناخته{% endblock %}
+
+{%
+  set localizedStatusCode = {
+    400: "درخواست نامعتبر",
+    404: "صفحه پیدا نشد",
+    500: "خطای داخلی سرور",
+    502: "خطای موقت سرور"
+  }
+%}
+{% macro expandedTitle(errorTitle) %}خطا: {{ errorTitle }}{% endmacro %}
+{%
+  set localizedErrorMessage = {
+    "Unsupported year requested": "سال درخواست‌شده پشتیبانی نمی‌شود.",
+    "Unsupported chapter requested": "فصل درخواست‌شده پشتیبانی نمی‌شود.",
+    "Unsupported language requested": "زبان درخواست‌شده پشتیبانی نمی‌شود.",
+    "Not Found": "نشانی درخواست‌شده در سرور پیدا نشد. اگر آن را دستی وارد کرده‌اید، املای آن را بررسی کرده و دوباره امتحان کنید."
+  }
+%}
+{% macro expandedErrorMessage(errorCode, errorDescription, errorMessage) %}
+{{ errorCode }} {{ errorDescription }}: {{ errorMessage }}
+{% endmacro %}

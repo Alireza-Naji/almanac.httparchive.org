@@ -1,0 +1,11 @@
+{% extends "base/contributors.html" %}
+
+{% block title %}مشارکت‌کنندگان {{ year }} | Web Almanac از HTTP Archive{% endblock %}
+
+{% block description %}{{ config.contributors.items() | length }} نفری که در Web Almanac {{ year }} در نقش تحلیل‌گر، نویسنده، طراح، توسعه‌دهنده، ویراستار، راهبر، بازبین و مترجم مشارکت داشته‌اند.{% endblock %}
+
+{% block filter_by_team %}فیلتر بر اساس تیم: <span id="filtered-contributors">{{ self.contributors() }}</span><span id="contributors-total-text" class="hidden"> از <span id="contributors-total">{{ config.contributors.items() | length }}</span></span> مشارکت‌کننده.{% endblock %}
+{% block filter_by %}فیلتر بر اساس{% endblock %}
+
+{% block join_the_team_title%}به تیم Web Almanac بپیوندید{% endblock %}
+{% block join_the_team_text%}به تیم ما بپیوندید!{% endblock %}
