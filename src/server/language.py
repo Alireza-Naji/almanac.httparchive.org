@@ -46,6 +46,7 @@ class Language(object):
     DE = _Language("Deutsch", "de")
     EN = _Language("English", "en")
     ES = _Language("Español", "es")
+    FA = _Language("فارسی", "fa")
     FR = _Language("Français", "fr")
     HI = _Language("हिन्दी", "hi")
     IT = _Language("Italiano", "it")

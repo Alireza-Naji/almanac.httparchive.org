@@ -668,3 +668,18 @@ p {
     margin: 0;
   }
 }
+
+/* Right-to-left languages */
+[dir="rtl"] .intro {
+  padding-left: 0;
+  padding-right: max(20px, 3vw);
+}
+
+[dir="rtl"] .contributors-container {
+  padding-left: 0;
+  padding-right: min(180px, 15vw);
+}
+
+[dir="rtl"] .intro-image-wrapper svg {
+  direction: ltr;
+}
