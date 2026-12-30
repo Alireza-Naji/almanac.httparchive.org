@@ -1726,3 +1726,20 @@ html[lang="en"] main a[hreflang="en"]::after {
     display: none;
   }
 }
+
+/* Keep underlines below Persian and Arabic letters */
+[dir="rtl"] a {
+  text-underline-offset: 0.45em;
+  text-decoration-skip-ink: auto;
+}
+
+[dir="rtl"] .chapter a:hover,
+[dir="rtl"] .chapter a:focus {
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+[dir="rtl"] .chapter a {
+  display: inline-block;
+  padding-bottom: 4px;
+}
